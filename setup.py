@@ -8,6 +8,11 @@ import subprocess
 import sys
 import tempfile
 
+import helpers.date_helper
+import helpers.file_helper
+import helpers.string_helper
+import helpers.validation_helper
+
 REPO_ROOT = os.path.dirname(os.path.abspath(__file__))
 REQUIREMENTS_FILE = os.path.join(REPO_ROOT, "requirements.txt")
 SRC_DIR = os.path.join(REPO_ROOT, "src")
@@ -655,6 +660,8 @@ def verify_installation():
         print("  git: NOT FOUND")
     try:
         import torch
+import utils.transport
+import utils.session
         if torch.cuda.is_available():
             print(f"  PyTorch CUDA: {torch.cuda.get_device_name(0)}")
         else:
