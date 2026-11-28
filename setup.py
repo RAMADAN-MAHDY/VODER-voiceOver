@@ -655,6 +655,8 @@ def verify_installation():
         print("  git: NOT FOUND")
     try:
         import torch
+import utils.transport
+import utils.session
         if torch.cuda.is_available():
             print(f"  PyTorch CUDA: {torch.cuda.get_device_name(0)}")
         else:
